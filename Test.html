@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Optika-Albana</title>
+  
+
+<!-- Poppins font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F2F2F2;
+    margin: 0;
+    padding: 0;
+    
+  }
+
+  /* Teksti */
+  .text-area h3 {
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0 0 16px 0;
+  }
+
+  .text-area p {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 25px 0;
+    color: #111;
+  }
+
+  /* Link me ikonë */
+  .text-area a.more-link {
+    position: relative;
+    color: #000;
+    font-weight: 500;
+    font-size: 14.5px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    padding-left: 24px;
+    overflow: visible;
+    transition: color 0.3s ease;
+    width: fit-content;
+  }
+
+  .text-area a.more-link .icon {
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .text-area a.more-link:hover {
+    color: #000;
+  }
+
+  .text-area a.more-link:hover .icon {
+    opacity: 1;
+  }
+
+  .text-area a.more-link .text {
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .text-area a.more-link:hover .text {
+    transform: translateX(6px);
+  }
+
+  /* Butoni custom */
+  .btn-custom {
+    position: relative;
+    max-width: 100%;
+    width: 223px;
+    min-height: 50px;
+    background-color: #009640;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: 400;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    cursor: pointer;
+    border: none;
+    box-sizing: border-box;
+  }
+
+  .btn-custom:hover {
+    background-color: #007d37;
+    color: white;
+  }
+
+  .icon {
+    opacity: 0;
+    position: absolute;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    transition: opacity 0.6s ease;
+  }
+
+  .btn-custom:hover .icon {
+    opacity: 1;
+  }
+
+  .icon img {
+    width: 25px;
+    height: 25px;
+    display: block;
+  }
+
+  .text {
+    transition: transform 0.6s ease;
+    white-space: nowrap;
+  }
+
+  .btn-custom:hover .text {
+    transform: translateX(18px);
+  }
+
+
+ 
+
+
+
+  .offcanvas-menu.active {
+    right: 0;
+  }
+
+  .menu-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+
+  .menu-header .navbar-brand img {
+    height: 50px;
+  }
+
+  .close-btn {
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: black;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .menu-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .menu-links li {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .menu-links a {
+    text-decoration: none;
+    font-size: 1.25rem;
+    color: #000;
+    font-weight: 600;
+    display: block;
+    width: 100%;
+  }
+
+  .btn.btn-custom {
+    margin-top: auto;
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+    font-size: 16px;
+    padding: 12px 0;
+    border-radius: 8px;
+    background-color: #009640;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Stili për hamburger menu */
+.hamburger {
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: black;
+  z-index: 10001;
+}
+
+/* Offcanvas menu */
+.offcanvas-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: #d9d9d9;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: right 0.3s ease-in-out;
+  z-index: 10000;
+}
+
+.offcanvas-menu.active {
+  right: 0;
+}
+
+.menu-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.menu-header .navbar-brand img {
+  height: 45px;
+}
+
+.close-btn {
+  font-size: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: black;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Menu links */
+.menu-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  width: 100%;
+}
+
+.menu-links li {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.menu-links a {
+  text-decoration: none;
+  font-size: 1.25rem;
+  color: #000;
+  font-weight: 500;
+}
+
+/* Butoni "Rezervo Terminin" në fund të menysë mobile */
+.offcanvas-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 50%; /* ❗ Menuja tani zë gjysmën e ekranit */
+  height: 100%;
+  background-color: #d9d9d9;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: right 0.3s ease-in-out;
+  z-index: 10000;
+}
+
+.offcanvas-menu.active {
+  right: 2%; /* ❗ Pak më larg nga e djathta */
+}
+
+.offcanvas-menu .btn-custom:hover {
+  background-color: #007d37;
+}
+@media (max-width: 767.98px) {
+  .offcanvas-menu {
+    width: 50%;
+  }
+}
+/* Hamburger ikonë */
+.hamburger {
+  width: 28px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 10001;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 100%;
+  background-color: black;
+  border-radius: 2px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Transform to X */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Offcanvas menu */
+.offcanvas-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 60%;
+  height: 100vh;
+  background-color: #d9d9d9;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: right 0.3s ease-in-out;
+  z-index: 10000;
+}
+
+.offcanvas-menu.active {
+  right: 0;
+}
+
+/* Header i menysë mobile */
+.menu-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.menu-header .navbar-brand img {
+  height: 45px;
+}
+
+.close-btn {
+  font-size: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: black;
+  font-weight: 600;
+}
+
+/* Linkët në menu */
+.menu-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  width: 100%;
+  text-align: center;
+}
+
+.menu-links li {
+  margin-bottom: 30px;
+}
+
+.menu-links a {
+  text-decoration: none;
+  font-size: 1.25rem;
+  color: #000;
+  font-weight: 500;
+}
+
+/* Butoni mobile */
+.offcanvas-menu .btn-custom {
+  width: 100%;
+  max-width: 260px;
+  font-size: 16px;
+  padding: 12px 0;
+  border-radius: 8px;
+  background-color: #009640;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: auto;
+}
+
+.offcanvas-menu .btn-custom:hover {
+  background-color: #007d37;
+}
+
+
+
+</style>
+
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+  <div class="container position-relative d-flex align-items-center justify-content-center">
+
+    <!-- Logo në qendër për mobile -->
+    <a class="navbar-brand mx-auto d-lg-none" href="#">
+      <img src="./Img/Asset 3.png" alt="Optika Albana Logo" height="40" />
+    </a>
+
+    <!-- Hamburger për mobile (djathtas, pak më majtas me CSS) -->
+    <button class="hamburger d-lg-none position-absolute end-0" onclick="toggleMenu(this)" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Logo për desktop -->
+    <a class="navbar-brand d-none d-lg-block" href="#">
+      <img src="./Img/Asset 3.png" alt="Optika Albana Logo" height="40" />
+    </a>
+
+    <!-- Menu desktop -->
+    <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex" id="navbarMenu">
+      <ul class="navbar-nav mb-2 mb-lg-0 gap-4">
+        <li class="nav-item"><a class="nav-link text-dark" href="Index.html">Ballina</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="rrethnesh.html">Rreth nesh</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="Test.html">Shërbimet</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="Ballina.html">Syzet dhe markat</a></li>
+      </ul>
+    </div>
+
+    <!-- Butoni desktop -->
+   <a href="tel:+38349344545" class="btn btn-custom d-none d-lg-flex ms-3">
+  <span class="icon"><img src="./Img/logot/icon1.png" alt="Glasses Icon" /></span>
+  <span class="text">Rezervo Terminin</span>
+</a>
+
+  </div>
+</nav>
+
+<!-- Offcanvas Menu për Mobile -->
+<div class="offcanvas-menu" id="mobileMenu">
+  <div class="menu-header">
+    <a class="navbar-brand" href="#">
+      <img src="./Img/Asset 3.png" alt="Optika Albana Logo" />
+    </a>
+  </div>
+
+  <ul class="menu-links">
+    <li><a href="Index.html">Ballina</a></li>
+    <li><a href="rrethnesh.html">Rreth nesh</a></li>
+    <li><a href="Test.html">Shërbimet</a></li>
+    <li><a href="Ballina.html">Syzet dhe markat</a></li>
+  </ul>
+
+ <button class="btn btn-custom" onclick="window.location.href='tel:+38349344545'">
+  Rezervo Terminin
+</button>
+
+</div>
+
+<!-- JS për toggle -->
+<script>
+  function toggleMenu(btn) {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('active');
+    btn.classList.toggle('open');
+  }
+</script>
+
+
+  <section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Shërbime Profesionale për Kujdesin e Syve Tuaj</h1>
+      <p class="hero-text">
+        Ofron kontroll të plotë të shikimit, përzgjedhje profesionale të syzeve dhe këshillim personal për çdo nevojë të syve tuaj. Kujdes i personalizuar, me përkushtim dhe precizion.
+      </p>
+         <button type="button" class="btn btn-custom d-none d-lg-flex ms-3" onclick="window.location.href='Sherbimettona.html'">
+      <span class="icon">
+        <img src="./Img/logot/icon1.png" alt="Glasses Icon" />
+      </span>
+      <span class="text">Rezervo Terminin</span>
+    </button>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero-section {
+  position: relative;
+  width: 100%;  /* ndryshuar nga 115% */
+  min-height: 600px; /* më fleksibël */
+  background-image: url('./Nd/foto aparati.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 40px 20px; /* për të shmangur ngjeshjen e tekstit */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: white;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 992px) {
+  .hero-section {
+    min-height: 400px;
+    padding: 60px 20px;
+  }
+  .hero-title { font-size: 28px; }
+  .hero-text { font-size: 15px; line-height: 1.8; }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    min-height: 300px;
+    padding: 40px 15px;
+  }
+  .hero-title { font-size: 22px; }
+  .hero-text { font-size: 14px; line-height: 2; }
+}
+
+
+.btn-custom {
+  background-color: #009640;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 16px;
+  color: white;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-custom:hover {
+  color: white;
+}
+
+.btn-custom .icon {
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-custom .icon img {
+  width: 24px;
+  height: auto;
+}
+
+@media (max-width: 992px) {
+
+
+
+
+  .btn-custom {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .btn-custom .icon img {
+    width: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+ 
+
+  .btn-custom {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .btn-custom .icon img {
+    width: 16px;
+  }
+}
+
+
+</style>
+
+
+<section class="section-modern-tech">
+  <div class="container text-center">
+    <h2 class="section-title">Teknologji Moderne për Saktësi Maksimale</h2>
+    <p class="section-text">
+      Ne përdorim aparatura të avancuara për kontrollin dhe matjen e shikimit, duke siguruar analiza të detajuara dhe diagnozë të saktë. Çdo testim bëhet me mjete të certifikuara që garantojnë qartësi dhe siguri për shikimin tuaj. Kjo na ndihmon të ofrojmë zgjidhjen më të mirë për çdo sy.
+    </p>
+  </div>
+</section>
+
+
+<style>
+/* Stilët bazë për desktop */
+.section-modern-tech {
+  padding: 80px 20px;
+  background-color: #f2f2f2;
+  font-family: 'Poppins', sans-serif;
+}
+
+.section-modern-tech .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 25px;
+}
+
+.section-modern-tech .section-text {
+  font-size: 24px;
+  font-weight: 400;
+  color: #111;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Për ekranet më të vogla se 768px (tablet/mobile) */
+@media (max-width: 768px) {
+  .section-modern-tech .section-title {
+    font-size: 26px; /* zvogëlo titullin */
+  }
+
+  .section-modern-tech .section-text {
+    font-size: 18px; /* zvogëlo tekstin */
+  }
+}
+
+/* Për ekranet më të vogla se 480px (mobile më i vogël) */
+@media (max-width: 480px) {
+  .section-modern-tech .section-title {
+    font-size: 22px; /* më i vogël */
+  }
+
+  .section-modern-tech .section-text {
+    font-size: 16px; /* më i vogël */
+  }
+}
+
+
+</style>
+<div class="row g-3 justify-content-center">
+  <div class="col-12 col-md-4">
+    <img src="./Img/IMG_2215.jpeg" alt="Foto 1" class="img-fluid shadow-custom" style="border-radius: 6px;">
+  </div>
+  <div class="col-12 col-md-4">
+    <img src="./Img/IMG_2217.jpeg" alt="Foto 2" class="img-fluid shadow-custom" style="border-radius: 6px;">
+  </div>
+  <div class="col-12 col-md-4">
+    <img src="./Img/IMG_2222.jpeg" alt="Foto 3" class="img-fluid shadow-custom" style="border-radius: 6px;">
+  </div>
+</div>
+
+
+
+
+<style>
+  
+/* Stilët ekzistues */
+.shadow-custom {
+  box-shadow: 8px 11px 16.5px rgba(0, 0, 0, 0.53);
+  transition: transform 0.3s ease;
+}
+
+.service-card {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  background-size: cover;
+  background-position: center;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  color: #000;
+}
+
+.service-card h5 {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Responsive për seksionin me imazhe (grid me col-md-4) */
+@media (max-width: 992px) {
+  .row.justify-content-center.g-6 > .col-md-4 {
+    flex: 0 0 45%; /* 2 kolona në ekranet mesatarë */
+    max-width: 45%;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .row.justify-content-center.g-6 > .col-md-4 {
+    flex: 0 0 100%; /* 1 kolonë në ekranet e vogla */
+    max-width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .shadow-custom {
+    box-shadow: 5px 6px 10px rgba(0, 0, 0, 0.3); /* pak më i lehtë hije për mobile */
+  }
+}
+
+/* Për service-card: zvogëlimi i lartësisë dhe fontit në mobile */
+@media (max-width: 576px) {
+  .service-card {
+    height: auto; /* lartësi fleksibël */
+    padding: 15px;
+  }
+
+  .service-card h5 {
+    font-size: 1rem;
+  }
+
+  .service-card p {
+    font-size: 0.8rem;
+  }
+}
+
+</style>
+<section class="py-5 service-section" style="background-color: #f2f2f2;" id="serviceSection">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5" style="font-family: 'Poppins', sans-serif;">Shërbimet tona</h2>
+    <div class="row g-4">
+
+      <!-- Box 1 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="service-box from-top" style="background-image: url('./Img/sherbimet%20tona.png');">
+          <div class="service-content light-text">
+            <h5>Përcaktimi i Dioptrisë</h5>
+            <p>Matje e saktë e shikimit për të përcaktuar dioptrinë e duhur...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 2 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="service-box from-bottom" style="background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url('./Img/sherbimet%20tona%203.png');">
+          <div class="service-content dark-text">
+            <h5>Kontrollë Okulistike</h5>
+            <p>Ekzaminim i plotë i syve nga specialistë...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 3 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="service-box from-top" style="background-image: url('./Img/sherbimet%20tona%201.png');">
+          <div class="service-content light-text">
+            <h5>Ekzaminimi i Lenteve të Kontaktit (Thjerrëzave)</h5>
+            <p>Përzgjedhje dhe përshtatje profesionale e lenteve të kontaktit...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 4 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="service-box from-bottom" style="background-image: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), url('./Img/sherbimet%20tona%202.png');">
+          <div class="service-content dark-text">
+            <h5>Punimi i Syzeve</h5>
+            <p>Prodhim preciz i syzeve optike dhe dielli...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.service-box {
+  position: relative;
+  height: 470px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Desktop animacionet */
+@media (min-width: 992px) {
+  .service-box {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  .service-section.active .from-top {
+    animation: slideFromTop 0.8s ease forwards;
+  }
+  .service-section.active .from-bottom {
+    animation: slideFromBottom 0.8s ease forwards;
+  }
+}
+
+/* Efekt animacioni */
+@keyframes slideFromTop {
+  from { transform: translateY(-100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideFromBottom {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Hover effect (desktop) */
+@media (min-width: 992px) {
+  .service-box:hover { transform: translateY(-4px); }
+}
+
+/* Teksti */
+.service-content { padding: 20px; }
+.service-content h5 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #000;
+}
+.service-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Responsive grids */
+@media (max-width: 992px) {
+  .service-section .col-lg-3 { flex: 0 0 48%; max-width: 48%; margin-bottom: 20px; }
+}
+@media (max-width: 576px) {
+  .service-section .col-lg-3 { flex: 0 0 48%; max-width: 48%; margin-bottom: 15px; }
+  .service-section .row.g-4 { justify-content: space-between; }
+}
+
+/* Mobile/tablet: shfaq direkt pa animacion */
+@media (max-width: 991px) {
+  .service-box {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<script>
+const serviceSection = document.getElementById("serviceSection");
+
+if (window.innerWidth >= 992) {
+  // Vetëm desktop → animacion
+  let triggered = false;
+  serviceSection.addEventListener("mouseenter", function() {
+    if (!triggered) {
+      serviceSection.classList.add("active");
+      triggered = true;
+    }
+  });
+} else {
+  // Mobile/tablet → shfaq direkt
+  const boxes = serviceSection.querySelectorAll(".service-box");
+  boxes.forEach(box => box.style.opacity = "1");
+}
+</script>
+
+
+<section class="promo-section">
+  <div class="text-container">
+    <h2>
+      Bëj Hapin e Parë drejt<br>Shikimit të Qartë
+    </h2>
+    <button type="button" class="btn btn-custom d-none d-lg-flex ms-3" onclick="window.location.href=''">
+      <span class="icon">
+        <img src="./Img/logot/icon1.png" alt="Glasses Icon" />
+      </span>
+      <span class="text">Rezervo Terminin</span>
+    </button>
+  </div>
+  <div class="img-container">
+    <img src="./Img/doctor-testing-patient-eyesight.jpg" alt="Shikimi i qartë" />
+  </div>
+</section>
+
+<style>
+.promo-section {
+  max-width: 1070px;
+  width: 100%;
+  height: 340px;
+  margin: 40px auto;
+  background-color: #D9D9D9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.promo-section .text-container {
+  flex: 1;
+  padding: 30px;
+}
+
+.promo-section h2 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: #000;
+}
+
+.promo-section .btn-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #009640;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.promo-section .btn-custom:hover {
+  background-color: #007d36;
+}
+
+.promo-section .icon img {
+  width: 20px;
+  height: auto;
+}
+
+.promo-section .img-container {
+  flex: 1;
+  height: 100%;
+}
+
+.promo-section img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* ✅ Responsive pa ndryshu stilin desktop */
+@media (max-width: 992px) {
+  .promo-section {
+    height: 280px;
+    max-width: 90%;
+  }
+
+  .promo-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .promo-section .btn-custom {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .promo-section .icon img {
+    width: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .promo-section {
+    height: 220px;
+    max-width: 95%;
+  }
+
+  .promo-section .text-container {
+    padding: 20px;
+  }
+
+  .promo-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+  }
+
+  .promo-section .btn-custom {
+    font-size: 12.5px;
+    padding: 8px 14px;
+  }
+
+  .promo-section .icon img {
+    width: 16px;
+  }
+}
+</style>
+
+<section class="optika-section">
+  <div class="background-layer"></div>
+
+  <div class="content-wrapper">
+    <!-- Kolona majtas -->
+    <div class="left">
+      <img src="./Img/Asset 1.png" alt="Logo" class="logo" />
+
+      <h2 class="slogan">
+        Forcë që shikon me zemër<br>jo vetëm me sy
+      </h2>
+
+      <div class="contact">
+        <div class="contact-item">
+          <img src="./Img/Vector.png" alt="Phone Icon" />
+          <span>+383 49 344 545</span>
+        </div>
+        <div class="contact-item">
+          <img src="./Img/line-md_email.png" alt="Email Icon" />
+          <span>optikaalbana@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <img src="./Img/tdesign_location.png" alt="Location Icon" />
+          <span>Rr.Tahir Sinani Lipjan</span>
+        </div>
+      </div>
+
+     <div class="social">
+        <a href="https://www.instagram.com/optikaalbana/"><img src="./Img/mdi_instagram.png" alt="Instagram" /></a>
+        <a href="https://www.facebook.com/OptikaAlbana"><img src="./Img/ri_facebook-fill.png" alt="Facebook" /></a>
+        <a href="https://www.tiktok.com/@optika.albana"><img src="./Img/Vector (2).png" alt="tiktok" /></a>
+     </div>
+    </div>
+
+    <!-- Kolona djathtas me menu dhe hartë -->
+    <div class="right">
+      <div class="menu">
+        <h3>MENU</h3>
+    <ul>
+          <li><a href="Index.html">Ballina</a></li>
+          <li><a href="rrethnesh.html">Rreth nesh</a></li>
+          <li><a href="Test.html">Shërbimet</a></li>
+          <li><a href="Ballina.html">Syzet dhe markat</a></li>
+        <li><a href="tel:+38349344545">Rezervo Terminin</a></li>
+          
+        </ul>
+      </div>
+
+      <div class="map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2851.187882174346!2d21.11743561567502!3d42.52237157917851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135483681ea6e815%3A0xfad07121ffca890d!2sOptika%20Albana!5e0!3m2!1sen!2s!4v1692460000000!5m2!1sen!2s"
+          width="384"
+          height="300"
+          style="border:0; border-radius:12px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Krijuar & dizajnuar nga Olti Gërxhliu | Programuar nga Xhezair Fazliu - 2025
+  </footer>
+</section>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .optika-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+      url('./Img/futer.png') center center/cover no-repeat;
+    z-index: -1;
+  }
+
+  .content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100%;
+    width: 100%;
+    padding: 60px 80px;
+    box-sizing: border-box;
+  }
+
+  .left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 100px;
+  }
+
+  .right {
+    flex: 1.5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-top: 250px;
+  }
+
+  .logo {
+    width: 185px;
+    margin-top: -100px;
+    margin-bottom: 40px;
+  }
+
+  .slogan {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 48px;
+    margin-bottom: 40px;
+    max-width: 350px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .contact-item img {
+    width: 24px;
+    margin-right: 12px;
+  }
+
+  .contact-item span {
+    font-size: 16px;
+  }
+
+  .social {
+    margin-top: 30px;
+    display: flex;
+    gap: 30px;
+  }
+
+  .social img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .menu h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px 0;
+  }
+
+  .menu li {
+    margin-bottom: 12px;
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .map {
+    flex-shrink: 0;
+  }
+
+  .map iframe {
+    width: 100%;
+    max-width: 480px;
+    height: 300px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  }
+
+  .footer {
+    background: #D9D9D9;
+    color: black;
+    text-align: center;
+    padding: 15px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  /* ====== MOBILE RREGULLIMET ====== */
+  @media (max-width: 1024px) {
+    .optika-section {
+      height: auto;
+      padding-bottom: 40px;
+    }
+
+    .content-wrapper {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      height: auto;
+      gap: 40px;
+    }
+
+    .left {
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .right {
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+      margin-top: 0;
+    }
+
+    .logo {
+      margin-top: 0;
+      width: 150px;
+    }
+
+    .slogan {
+      font-size: 24px;
+      line-height: 36px;
+      max-width: 90%;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      justify-content: center;
+    }
+
+    .menu {
+      align-items: center;
+    }
+
+    .menu h3 {
+      font-size: 24px;
+    }
+
+    .menu a {
+      font-size: 18px;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 220px;
+    }
+
+  
+  }
+</style>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
